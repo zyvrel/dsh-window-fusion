@@ -1,0 +1,50 @@
+{
+  "name": "dsh-window-fusion",
+  "version": "0.3.0",
+  "description": "把其它 AI 客户端窗口接入 DeepSeek Harness：鼠标靠左边缘弹出图标切换窗，支持添加客户端、快捷键设置与全局快捷键。宿主侧负责进程托管，真正的窗口接管由自带的 Python 伴生进程完成。",
+  "type": "module",
+  "main": "lib/plugin.js",
+  "author": "CLAREdevelop",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CLAREdevelop/dsh-window-fusion.git"
+  },
+  "homepage": "https://github.com/CLAREdevelop/dsh-window-fusion#readme",
+  "bugs": {
+    "url": "https://github.com/CLAREdevelop/dsh-window-fusion/issues"
+  },
+  "exports": {
+    ".": "./lib/plugin.js",
+    "./client": "./lib/client.js"
+  },
+  "files": [
+    "lib",
+    "runtime",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.0-0"
+  },
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "window",
+    "fusion"
+  ],
+  "license": "MIT"
+}
